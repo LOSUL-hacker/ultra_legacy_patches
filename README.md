@@ -6,6 +6,7 @@ for the 22 projects listed in `patches/MANIFEST.tsv`. The manifest (`LOSUL-hacke
 
 ## Use
     repo init -u https://github.com/LOSUL-hacker/android -b lineage-20.0-patchset
+    mkdir -p .repo/local_manifests && curl -fsSL "https://raw.githubusercontent.com/Hacker-Anirudh/klte_roomservice.xml/refs/heads/lineage-20/roomservice.xml" -o .repo/local_manifests/roomservice.xml
     repo sync -c -j4 --force-sync
     ultra_legacy_patches/apply-patchset.sh .      # run from the tree root; one "LOSUL patchset" commit per project
 A `CONFLICT` means upstream touched the same lines: fix the markers in that project, `git add -A && git commit`.
